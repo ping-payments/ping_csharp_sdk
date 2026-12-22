@@ -7,6 +7,7 @@ using System;
 using System.Runtime.CompilerServices;
 using Xunit;
 
+#pragma warning disable CS0618 // Tests intentionally cover the deprecated KYC merchant AIS endpoint
 
 namespace PingPayments.KYC.Tests.V1
 {

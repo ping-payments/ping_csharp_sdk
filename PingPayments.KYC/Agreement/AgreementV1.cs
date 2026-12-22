@@ -40,24 +40,31 @@ namespace PingPayments.KYC.Agreement
             _deleteAgreementOperation = deleteAgreementOperation;
         }
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.Create in PingPayments.Payments instead.")]
     public async Task<GuidResponse> Create(V1.Create.CreateRequestBody request) =>
         await _createAgreementOperation.Value.ExecuteRequest(request);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.Get in PingPayments.Payments instead.")]
     public async Task<AgreementResponse> Get(Guid agreementId) =>
         await _getAgreementOperation.Value.ExecuteRequest(agreementId);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.ListTemplates in PingPayments.Payments instead.")]
     public async Task<AgreementTemplatesResponse> ListTemplates() =>
         await _listTemplatesOperation.Value.ExecuteRequest(null);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.CreateAccessLink in PingPayments.Payments instead.")]
     public async Task<CreateAccessLinkResponse> CreateAccessLink(V1.CreateAccessLink.CreateAccessLinkRequestBody request) =>
        await _createAccessLinkOperation.Value.ExecuteRequest(request);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.Publish in PingPayments.Payments instead.")]
     public async Task<EmptyResponse> Publish(PublishRequest request) =>
         await _publishAgreementOperation.Value.ExecuteRequest(request);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.UpdateDataFields in PingPayments.Payments instead.")]
     public async Task<EmptyResponse> Update(UpdateRequest request) =>
         await _updateAgreementOperation.Value.ExecuteRequest(request);
 
+    [Obsolete("Deprecated by the KYC API. Use Agreement.V1.Delete in PingPayments.Payments instead.")]
     public async Task<EmptyResponse> Delete(DeleteRequest request) =>
         await _deleteAgreementOperation.Value.ExecuteRequest(request);
 

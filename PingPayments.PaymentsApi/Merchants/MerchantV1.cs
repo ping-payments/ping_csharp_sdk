@@ -5,6 +5,7 @@ using PingPayments.PaymentsApi.Merchants.Create.V1;
 using PingPayments.PaymentsApi.Merchants.Get.V1;
 using PingPayments.PaymentsApi.Merchants.List.V1;
 using PingPayments.PaymentsApi.Merchants.Shared.V1;
+using PingPayments.PaymentsApi.Merchants.UploadDocument.V1;
 using PingPayments.Shared;
 using System;
 using System.Threading.Tasks;
@@ -24,7 +25,8 @@ namespace PingPayments.PaymentsApi.Merchants
             Lazy<ActivateKlarnaHPPOperation> activateKlarnaHPPOperation,
             Lazy<ActivateQuickpayOperation> activateQuickpayOperation,
             Lazy<ActivateQuickpayVippsOperation> activateQuickpayVippsOperation,
-            Lazy<GetMerchantPaymentProviderMethodActivationOperation> getMerchantPaymentProviderMethodActivationOperation
+            Lazy<GetMerchantPaymentProviderMethodActivationOperation> getMerchantPaymentProviderMethodActivationOperation,
+            Lazy<UploadMerchantDocumentOperation> uploadMerchantDocumentOperation
         )
         {
             _createMerchantOperation = createMerchantOperation;
@@ -37,6 +39,7 @@ namespace PingPayments.PaymentsApi.Merchants
             _activateQuickpayOperation = activateQuickpayOperation;
             _activateQuickpayVippsOperation = activateQuickpayVippsOperation;
             _getMerchantPaymentProviderMethodActivationOperation = getMerchantPaymentProviderMethodActivationOperation;
+            _uploadMerchantDocumentOperation = uploadMerchantDocumentOperation;
         }
 
         private readonly Lazy<CreateMerchantOperation> _createMerchantOperation;
@@ -49,6 +52,7 @@ namespace PingPayments.PaymentsApi.Merchants
         private readonly Lazy<ActivateQuickpayOperation> _activateQuickpayOperation;
         private readonly Lazy<ActivateQuickpayVippsOperation> _activateQuickpayVippsOperation;
         private readonly Lazy<GetMerchantPaymentProviderMethodActivationOperation> _getMerchantPaymentProviderMethodActivationOperation;
+        private readonly Lazy<UploadMerchantDocumentOperation> _uploadMerchantDocumentOperation;
 
         public async Task<MerchantResponse> Get(Guid merchantId) =>
             await _getMerchantOperation.Value.ExecuteRequest(merchantId);
@@ -82,5 +86,8 @@ namespace PingPayments.PaymentsApi.Merchants
 
         public async Task<MerchantPaymentProviderMethodActivationResponse> GetPaymentProviderMethodActivation(Guid merchantId, Guid activationId) =>
             await _getMerchantPaymentProviderMethodActivationOperation.Value.ExecuteRequest((merchantId, activationId));
+
+        public async Task<EmptyResponse> UploadDocument(Guid merchantId, UploadMerchantDocumentRequest uploadDocumentRequest) =>
+            await _uploadMerchantDocumentOperation.Value.ExecuteRequest((merchantId, uploadDocumentRequest));
     }
 }

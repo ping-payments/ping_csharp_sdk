@@ -10,6 +10,17 @@ using PingPayments.PaymentsApi.Disbursements.List.V1;
 using PingPayments.PaymentsApi.KYC.AccountVerificationSession;
 using PingPayments.PaymentsApi.KYC.AccountVerificationSession.Create.V1;
 using PingPayments.PaymentsApi.KYC.AccountVerificationSession.Get.V1;
+using PingPayments.PaymentsApi.KYC.Agreement;
+using PingPayments.PaymentsApi.KYC.Agreement.Create.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.CreateAccessLink.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.Delete.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.DownloadLink.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.Get.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.List.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.ListTemplates.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.PublishAgreement.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.UpdateDataFields.V1;
+using PingPayments.PaymentsApi.KYC.Agreement.UpdateParticipant.V1;
 using PingPayments.PaymentsApi.LiquidityAccounts;
 using PingPayments.PaymentsApi.LiquidityAccounts.Create.V1;
 using PingPayments.PaymentsApi.LiquidityAccounts.Get.V1;
@@ -18,6 +29,7 @@ using PingPayments.PaymentsApi.Merchants.ActivatePaymentMethod.V1;
 using PingPayments.PaymentsApi.Merchants.Create.V1;
 using PingPayments.PaymentsApi.Merchants.Get.V1;
 using PingPayments.PaymentsApi.Merchants.List.V1;
+using PingPayments.PaymentsApi.Merchants.UploadDocument.V1;
 using PingPayments.PaymentsApi.PaymentConsents;
 using PingPayments.PaymentsApi.PaymentConsents.Create.V1;
 using PingPayments.PaymentsApi.PaymentConsents.Get.V1;
@@ -94,6 +106,21 @@ namespace PingPayments.PaymentsApi
            );
             _accountVerificationSessionResource = new Lazy<IAccountVerificationSessionResource>(() => new AccountVerificationSessionResource(accountVerificationSessionV1));
 
+            var agreementV1 = new AgreementV1
+            (
+                new Lazy<CreateAgreementOperation>(() => new CreateAgreementOperation(httpClient)),
+                new Lazy<GetAgreementOperation>(() => new GetAgreementOperation(httpClient)),
+                new Lazy<ListAgreementsOperation>(() => new ListAgreementsOperation(httpClient)),
+                new Lazy<DeleteAgreementOperation>(() => new DeleteAgreementOperation(httpClient)),
+                new Lazy<PublishAgreementOperation>(() => new PublishAgreementOperation(httpClient)),
+                new Lazy<ListAgreementTemplatesOperation>(() => new ListAgreementTemplatesOperation(httpClient)),
+                new Lazy<CreateAccessLinkOperation>(() => new CreateAccessLinkOperation(httpClient)),
+                new Lazy<UpdateAgreementDataFieldsOperation>(() => new UpdateAgreementDataFieldsOperation(httpClient)),
+                new Lazy<UpdateAgreementParticipantOperation>(() => new UpdateAgreementParticipantOperation(httpClient)),
+                new Lazy<GetAgreementDownloadLinkOperation>(() => new GetAgreementDownloadLinkOperation(httpClient))
+            );
+            _agreementResource = new Lazy<IAgreementResource>(() => new AgreementResource(agreementV1));
+
             var paymentsV1 = new PaymentsV1
             (
                 new Lazy<InitiateOperation>(() => new InitiateOperation(httpClient)),
@@ -140,7 +167,8 @@ namespace PingPayments.PaymentsApi
                 new Lazy<ActivateKlarnaHPPOperation>(() => new ActivateKlarnaHPPOperation(httpClient)),
                 new Lazy<ActivateQuickpayOperation>(() => new ActivateQuickpayOperation(httpClient)),
                 new Lazy<ActivateQuickpayVippsOperation>(() => new ActivateQuickpayVippsOperation(httpClient)),
-                new Lazy<GetMerchantPaymentProviderMethodActivationOperation>(() => new GetMerchantPaymentProviderMethodActivationOperation(httpClient))
+                new Lazy<GetMerchantPaymentProviderMethodActivationOperation>(() => new GetMerchantPaymentProviderMethodActivationOperation(httpClient)),
+                new Lazy<UploadMerchantDocumentOperation>(() => new UploadMerchantDocumentOperation(httpClient))
             );
             _merchants = new Lazy<IMerchantResource>(() => new MerchantResource(merchantV1));
 
@@ -196,6 +224,10 @@ namespace PingPayments.PaymentsApi
 
         private readonly Lazy<IAccountVerificationSessionResource> _accountVerificationSessionResource;
         public IAccountVerificationSessionResource AccountVerification => _accountVerificationSessionResource.Value;
+
+
+        private readonly Lazy<IAgreementResource> _agreementResource;
+        public IAgreementResource Agreement => _agreementResource.Value;
 
 
         private readonly Lazy<IPaymentResource> _payments;

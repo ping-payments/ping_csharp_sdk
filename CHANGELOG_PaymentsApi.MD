@@ -1,5 +1,9 @@
 # Change Log
 
+## 4.1.1 (2026-12-22)
+- Added KYC agreement endpoints to the Payments API, moved from `PingPayments.KYC`.
+- Added support for uploading merchant KYC documents.
+
 ## 4.1.0 (2026-10-28)
 - Breaking changes
 	- `Merchant.Email` and `Merchant.PhoneNumber` are now nullable.
