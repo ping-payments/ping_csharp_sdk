@@ -23,8 +23,10 @@ namespace PingPayments.KYC.Merchant.V1.AIS
             MerchantId = merchantId;
             Country = country;
             Distribution = distribution;
+#pragma warning disable CS0618 // Deprecated properties are still assigned for backwards compatibility
             Email = email;
             PhoneNumber = phoneNumber;
+#pragma warning restore CS0618
             PsuId = psuId;
             Redirects = redirects;
             Style = style;
@@ -52,12 +54,14 @@ namespace PingPayments.KYC.Merchant.V1.AIS
         /// <summary>
         /// Merchant email
         /// </summary>
+        [Obsolete("Deprecated by the KYC API.")]
         [JsonPropertyName("email")]
         public string? Email { get; set; }
 
         /// <summary>
         /// Merchants phone number
         /// </summary>
+        [Obsolete("Deprecated by the KYC API.")]
         [JsonPropertyName("phone")]
         public string? PhoneNumber { get; set; }
 

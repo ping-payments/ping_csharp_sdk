@@ -12,6 +12,8 @@ using PingPayments.KYC.Agreement.V1.Update;
 using PingPayments.KYC.Agreement.V1.Update.Oneflow;
 using PingPayments.Tests;
 
+#pragma warning disable CS0618 // Tests intentionally cover the deprecated KYC agreement endpoints
+
 namespace PingPayments.KYC.Tests.V1
 {
     public class AgreementTests : KYCApiTestClient

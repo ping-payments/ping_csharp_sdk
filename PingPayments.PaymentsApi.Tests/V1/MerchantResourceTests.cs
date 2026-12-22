@@ -3,10 +3,12 @@ using PingPayments.PaymentsApi.Merchants.ActivatePaymentMethod.V1.Request;
 using PingPayments.PaymentsApi.Merchants.ActivatePaymentMethod.V1.Response;
 using PingPayments.PaymentsApi.Merchants.Create.V1;
 using PingPayments.PaymentsApi.Merchants.Shared.V1;
+using PingPayments.PaymentsApi.Merchants.UploadDocument.V1;
 using PingPayments.Shared;
 using PingPayments.Tests;
 using System;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace PingPayments.PaymentsApi.Tests.V1
@@ -100,6 +102,53 @@ namespace PingPayments.PaymentsApi.Tests.V1
             Merchant? merchant = response;
             Assert.NotNull(merchant);
             Assert.NotEqual(default, merchant!.CreatedAt);
+        }
+
+        [Fact(Skip = "Sandbox document storage currently fails with failed_to_upload_document (downstream HTTP 500) for valid requests")]
+        public async Task Upload_document_returns_204()
+        {
+            var response = await _api.Merchants.V1.UploadDocument(TestData.MerchantId, new UploadMerchantDocumentRequest
+            {
+                Name = "registration_certificate.pdf",
+                Type = MerchantDocumentTypeEnum.registration_certificate,
+                MimeType = "application/pdf",
+                Content = MinimalPdf
+            });
+            AssertHttpNoContent(response);
+        }
+
+        [Fact]
+        public async Task Upload_document_with_invalid_name_returns_422()
+        {
+            var response = await _api.Merchants.V1.UploadDocument(TestData.MerchantId, new UploadMerchantDocumentRequest
+            {
+                Name = "invalid/name?.pdf",
+                Type = MerchantDocumentTypeEnum.registration_certificate,
+                MimeType = "application/pdf",
+                Content = MinimalPdf
+            });
+            AssertHttpUnprocessableEntity(response);
+        }
+
+        private static readonly byte[] MinimalPdf = Encoding.ASCII.GetBytes(
+            "%PDF-1.4\n" +
+            "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n" +
+            "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n" +
+            "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>endobj\n" +
+            "xref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n0000000052 00000 n \n0000000101 00000 n \n" +
+            "trailer<</Size 4/Root 1 0 R>>\nstartxref\n164\n%%EOF\n");
+
+        [Fact]
+        public async Task Upload_document_returns_404_for_random_merchant()
+        {
+            var response = await _api.Merchants.V1.UploadDocument(Guid.NewGuid(), new UploadMerchantDocumentRequest
+            {
+                Name = "agreement.pdf",
+                Type = MerchantDocumentTypeEnum.agreement,
+                MimeType = "application/pdf",
+                Content = MinimalPdf
+            });
+            AssertHttpNotFound(response);
         }
 
         [Fact(Skip = "Sandbox/provider dependent PayPal activation flow may return 403 in current test environment")]

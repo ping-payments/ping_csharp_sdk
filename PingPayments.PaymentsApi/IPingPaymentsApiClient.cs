@@ -2,6 +2,7 @@ using PingPayments.PaymentsApi.Allocations;
 using PingPayments.PaymentsApi.DepositBankAccount;
 using PingPayments.PaymentsApi.Disbursements;
 using PingPayments.PaymentsApi.KYC.AccountVerificationSession;
+using PingPayments.PaymentsApi.KYC.Agreement;
 using PingPayments.PaymentsApi.LiquidityAccounts;
 using PingPayments.PaymentsApi.Merchants;
 using PingPayments.PaymentsApi.PaymentConsents;
@@ -21,6 +22,7 @@ namespace PingPayments.PaymentsApi
         IDisbursementResource Disbursements { get; }
         IDepositBankAccountResource DepositBankAccount { get; }
         IAccountVerificationSessionResource AccountVerification { get; }
+        IAgreementResource Agreement { get; }
         IMerchantResource Merchants { get; }
         ILiquidityAccountResource LiquidityAccounts { get; }
         IPaymentConsentResource PaymentConsent { get; }

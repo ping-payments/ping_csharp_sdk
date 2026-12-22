@@ -1,5 +1,8 @@
 # Change Log
 
+## 5.2.5 (2026-12-22)
+Marked endpoints and properties deprecated by the KYC API as `[Obsolete]`. Use the replacements in `PingPayments.Payments` instead.
+
 ## 5.2.0 (2024-01-03)
 Updated Create Agreement request body:
 - Added an EventCallbackUrl that continuously sends agreement updates

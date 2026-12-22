@@ -31,6 +31,7 @@ namespace PingPayments.KYC.Merchant
         public async Task<GetKycResponse> Get(GetKycRequest request) =>
             await _getMerchantKycOperation.Value.ExecuteRequest(request);
 
+        [Obsolete("Deprecated by the KYC API. Use AccountVerification.V1.Create in PingPayments.Payments instead.")]
         public async Task<AisMerchantResponse> AIS(AisMerchantRequest request) =>
             await _aisKycMerchantOperation.Value.ExecuteRequest(request);
     }
